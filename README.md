@@ -56,7 +56,8 @@ to make it the pack Hailstone uses.
 
 With **Photo ground materials** on, the ground of the zones the studio has rules for is rebuilt from free photo
 textures instead of upscaled. Grass, rock, dirt, mud and flagstone paths keep the original's layout and colour, so
-the rebuilt tiles still meet the tiles round them, and gain the photos' detail, with normal and roughness maps. In
+the rebuilt tiles still meet the tiles round them, and gain the photos' detail, with normal, roughness and height
+maps (the height draws the ground in relief up close; it needs a Hailstone that reads height maps). In
 cities only the ground is rebuilt (streets, grass, dirt, rock), not walls or roofs. The studio has rules for
 the outdoor zones of the original game (no expansions, and not the ones revamped later): West, North, South and
 East Karana, Qeynos Hills, Lake Rathetear, the Rathe Mountains, the Gorge of King Xorbb, Kithicor Forest, Everfrost,
