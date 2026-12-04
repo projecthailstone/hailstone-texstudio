@@ -6,6 +6,8 @@
 ;   magnify  drawn this many times its real size
 ;   detail   strength of the photo's detail
 ;   shading  how much of the original's own painted shading stays (rock reads better with some)
+;   relief   how deep its relief is in the tile's height map (1 when unset, 0..4): the client draws the ground in
+;            relief up close (its docs/graphics.md "Relief")
 ;   colour   the material's colour in the game's art (0..1): where splitting a two-material tile starts
 
 [grass]
@@ -46,6 +48,7 @@ metres = 2
 magnify = 3
 detail = 1.2
 shading = 0.3
+relief = 1.3
 colour = 0.42 0.27 0.18
 
 [mud]
@@ -54,6 +57,7 @@ metres = 1.3
 magnify = 3
 detail = 1.2
 shading = 0.3
+relief = 0.7
 colour = 0.22 0.20 0.10
 
 [flagstone]
@@ -62,6 +66,7 @@ metres = 1.8
 magnify = 3
 detail = 1
 shading = 0.6
+relief = 1.3
 colour = 0.35 0.34 0.32
 
 [snow]
@@ -70,6 +75,7 @@ metres = 2
 magnify = 3
 detail = 1
 shading = 0.35
+relief = 0.5
 colour = 0.80 0.84 0.88
 
 [sand]
@@ -78,6 +84,7 @@ metres = 2
 magnify = 3
 detail = 1
 shading = 0.3
+relief = 0.7
 colour = 0.62 0.52 0.36
 
 ; Moss and low plants over soil: tundra, forest floor
@@ -87,6 +94,7 @@ metres = 2
 magnify = 3
 detail = 1.5
 shading = 0.35
+relief = 0.7
 colour = 0.25 0.26 0.16
 
 [mossyrock]
@@ -104,6 +112,7 @@ metres = 2
 magnify = 2
 detail = 1
 shading = 0.5
+relief = 1.3
 colour = 0.38 0.37 0.35
 
 [gravel]
@@ -121,6 +130,7 @@ metres = 2
 magnify = 3
 detail = 1
 shading = 0.3
+relief = 0.7
 colour = 0.20 0.18 0.17
 
 ; Dry, cracked earth
