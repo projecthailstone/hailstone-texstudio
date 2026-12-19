@@ -60,12 +60,12 @@ docker run --rm --cpus "$jobs" -u "$(id -u):$(id -g)" -e HOME=/tmp \
   strip --strip-unneeded build-linux/dist/$NAME &&
   ctest --test-dir build-linux --output-on-failure"
 
-# windows-x64, MSVC under Wine (the client's tools/docker/msvc_build.sh). It runs inside a timeout: a Wine program
+# windows-x64, MSVC under Wine (tools/msvc_build.sh). It runs inside a timeout: a Wine program
 # that cannot start (a command line over 32,767 characters) hangs the build rather than failing it.
 docker run --rm --cpus "$jobs" -u "$(id -u):$(id -g)" -e HOME="$HOME/opt/msvc-home" -e MSVC_DIR="$HOME/opt/msvc" \
   -e JOBS="$jobs" -v "${HOME}/opt:${HOME}/opt" -v "${here}:${here}" -v "${client}:${client}:ro" \
   -v "${models}:${models}:ro" -w "$here" hailstone-msvc-build:24.04 \
-  timeout 3h "$client/tools/docker/msvc_build.sh" . build-windows -DHAILSTONE_CLIENT_DIR="$client" \
+  timeout 3h "$here/tools/msvc_build.sh" "$client" \
   -DTEXSTUDIO_MODELS="$models"
 for f in build-windows/dist/$NAME.exe build-windows/dist/SDL3.dll; do
   [ -f "$here/$f" ] || { echo "the Windows build has no $f" >&2; exit 1; }
